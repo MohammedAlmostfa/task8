@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ar">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="assets/css/add-post.css">
+    <link rel="stylesheet" href="assets/css/global.css">
+  
+    <title>إضافة منشور</title>
+</head>
+
+<body class="container">
+
+    <header>
+        <div id="navbar-container"></div>
+    </header>
+
+    <main>
+        <div class="post-container">
+
+            <form class="post-form">
+
+                <label for="post-title" class="form-label">عنوان المنشور</label>
+                <input type="text" id="post-title" class="form-input" placeholder="عنوان المنشور" required>
+
+        
+                <label for="post-content" class="form-label">محتوى المنشور</label>
+                <textarea id="post-content" class="form-input" placeholder="محتوى المنشور" required></textarea>
+
+                <label for="auther-name" class="form-label">اسم الكاتب</label>
+                <select id="auther-name" class="form-select" required>
+                    <option value="">اختر الكاتب</option>
+                </select>
+
+                <input type="submit"  id='add-post-btn' value="إضافة المنشور" class="submit-btn">
+
+            </form>
+
+        </div>
+    </main>
+
+    <script src="assets/js/navbar.js"></script>
+    <script src="assets/js/add-posts.js"></script>
+    <script>
+        fetch("navbar.html")
+            .then(res => res.text())
+            .then(html => {
+                document.getElementById("navbar-container").innerHTML = html;
+                initNavbar();
+            })
+            .catch(err => console.error("Failed to load navbar:", err));
+    </script>
+
+</body>
+
+</html>

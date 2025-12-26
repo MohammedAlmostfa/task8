@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/global.css">
+    
+    <title>المنشورات</title>
+
+</head>
+
+<body class="container">
+    <header>
+              <div id="navbar-container"></div>
+        </header>
+    <div class="posts-section">
+        
+
+        <div id="postsContainer">
+            <div class="loading"> جاري تحميل المنشورات...</div>
+        </div>
+    </div>
+
+</body>
+  <script src="assets/js/script.js"></script>
+    <script src="assets/js/navbar.js"></script>
+  <script>
+    fetch("navbar.html")
+      .then(res => res.text())
+      .then(html => {
+        document.getElementById("navbar-container").innerHTML = html;
+        initNavbar();
+      })
+      .catch(err => console.error("Failed to load navbar:", err));
+  </script>
+</html>

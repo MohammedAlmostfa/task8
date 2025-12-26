@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="assets/css/global.css">
+  <link rel="stylesheet" href="assets/css/post.css">
+
+  <title>المنشور</title>
+
+</head>
+
+<body class="container">
+  <header>
+    <div id="navbar-container"></div>
+  </header>
+
+  <div class="btnContainer">
+    <a id="editBtn" class="update-btn">تعديل البوست</a>
+    <button id="deleteBtn" class="delete-btn">حذف البوست</button>
+  </div>
+
+
+  <div id="postDetailsContainer">
+
+    <div class="loading"> جاري تحميل المنشور...</div>
+  </div>
+
+  <div id="commentsContainer"></div>
+</body>
+<script src="assets/js/navbar.js"></script>
+<script>
+  fetch("navbar.html")
+    .then(res => res.text())
+    .then(html => {
+      document.getElementById("navbar-container").innerHTML = html;
+      initNavbar();
+    })
+    .catch(err => console.error("Failed to load navbar:", err));
+</script>
+<script src="assets/js/post.js"></script>
+<script src="assets/js/delete-post.js"></script>
+
+</html>
